@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farm Control System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-seedling"></i> Smart Farm Control</h1>
+                <div class="user-info">
+                    <span id="userInfo">Welcome, User</span>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section class="dashboard-section">
+                <h2><i class="fas fa-tachometer-alt"></i> System Dashboard</h2>
+                
+                <div class="dashboard-grid">
+                    <!-- Status Indicators -->
+                    <div class="status-indicators">
+                        <h3><i class="fas fa-info-circle"></i> System Status</h3>
+                        <div class="status-grid">
+                            <div class="status-card pumping-status">
+                                <div class="status-icon">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <div class="status-info">
+                                    <h4>Pumping</h4>
+                                    <span class="status-value" id="pumpingStatus">Inactive</span>
+                                    <span class="status-time" id="pumpingTime">--:--</span>
+                                </div>
+                            </div>
+                            
+                            <div class="status-card watering-status">
+                                <div class="status-icon">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="status-info">
+                                    <h4>Watering</h4>
+                                    <span class="status-value" id="wateringStatus">Inactive</span>
+                                    <span class="status-time" id="wateringTime">--:--</span>
+                                </div>
+                            </div>
+                            
+                            <div class="status-card sensor-status">
+                                <div class="status-icon">
+                                    <i class="fas fa-thermometer-half"></i>
+                                </div>
+                                <div class="status-info">
+                                    <h4>Float Sensor</h4>
+                                    <span class="status-value" id="sensorStatus">Water Detected</span>
+                                    <span class="status-time" id="sensorTime">--:--</span>
+                                </div>
+                            </div>
+
+                            <div class="status-card schedule-status">
+                                <div class="status-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="status-info">
+                                    <h4>Is scheduled</h4>
+                                    <span class="status-value" id="scheduleStatus">Is scheduled</span>
+                                    <span class="status-time" id="scheduleTime">--:--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Water Level Visualization -->
+                    <div class="water-level-section">
+                        <h3><i class="fas fa-chart-bar"></i> Water Level</h3>
+                        <div class="water-level-container">
+                            <div class="water-tank">
+                                <div class="tank-outline">
+                                    <div class="water-fill" id="waterFill"></div>
+                                    <div class="water-level-indicator" id="waterLevelIndicator">
+                                        <span id="waterLevelText">3/5</span>
+                                    </div>
+                                </div>
+                                <div class="tank-label">Water Tank</div>
+                            </div>
+                            <div class="water-level-info">
+                                <div class="level-detail">
+                                    <span class="level-label">Current Level:</span>
+                                    <span class="level-value" id="currentLevel">3</span>
+                                </div>
+                                <div class="level-detail">
+                                    <span class="level-label">Status:</span>
+                                    <span class="level-status" id="levelStatus">Normal</span>
+                                </div>
+                                <div class="level-detail">
+                                    <span class="level-label">Percentage:</span>
+                                    <span class="level-percentage" id="levelPercentage">60%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="heatmap-section">
+                        <h3><i class="fas fa-calendar-alt"></i> Watering Activity </h3>
+                        <div class="heatmap-container">
+                            <div class="heatmap-grid" id="heatmapGrid">
+                                <!-- Heatmap cells will be generated by JavaScript -->
+                            </div>
+                            <div class="heatmap-legend">
+                                <span class="legend-label">Less</span>
+                                <div class="legend-colors">
+                                    <div class="legend-color" style="background-color: #ebedf0;"></div>
+                                    <div class="legend-color" style="background-color: #c6e48b;"></div>
+                                    <div class="legend-color" style="background-color: #7bc96f;"></div>
+                                    <div class="legend-color" style="background-color: #239a3b;"></div>
+                                </div>
+                                <span class="legend-label">More</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Separator Line -->
+            <div class="separator"></div>
+
+            <!-- Section 1: Control Buttons -->
+            <section class="control-section">
+                <h2><i class="fas fa-play-circle"></i> Manual Controls</h2>
+                <div class="button-group">
+                    <button id="wateringBtn" class="control-btn watering-btn">
+                        <i class="fas fa-tint"></i>
+                        <span>Start Watering</span>
+                    </button>
+                    <button id="pumpingBtn" class="control-btn pumping-btn">
+                        <i class="fas fa-cog"></i>
+                        <span>Start Pumping</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Separator Line -->
+            <div class="separator"></div>
+
+            <!-- Section 2: Scheduling -->
+            <section class="schedule-section">
+                <h2><i class="fas fa-clock"></i> Watering Schedule</h2>
+                
+                <div class="schedule-content">
+                    <div class="schedule-status">
+                        <div id="scheduleStatus" class="status-display">
+                            <i class="fas fa-calendar-times"></i>
+                            <span>No schedule set</span>
+                        </div>
+                    </div>
+
+                    <div class="schedule-controls">
+                        <div class="time-setting">
+                            <label for="wateringTime">
+                                <i class="fas fa-clock"></i>
+                                Watering Time (Daily)
+                            </label>
+                            <input type="time" id="wateringTime" name="wateringTime">
+                        </div>
+
+                        <div class="exclude-dates">
+                            <label>
+                                <i class="fas fa-calendar-minus"></i>
+                                Exclude Dates
+                            </label>
+                            <div class="date-input-group">
+                                <input type="date" id="excludeDate" placeholder="Select date to exclude">
+                                <button id="addExcludeDate" class="add-btn">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div id="excludedDatesList" class="excluded-dates-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="schedule-actions">
+                        <button id="saveSchedule" class="action-btn save-btn">
+                            <i class="fas fa-save"></i>
+                            Save Schedule
+                        </button>
+                        <button id="deleteSchedule" class="action-btn delete-btn">
+                            <i class="fas fa-trash"></i>
+                            Delete Schedule
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Smart Farm Control System</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

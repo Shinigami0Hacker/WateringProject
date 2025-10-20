@@ -1,0 +1,29 @@
+Data sheet of wemos D1 R2 Mini
+There are 8 physical pins
+D1 -> replay for watering
+D2 -> replay for pumping
+D3 -> ultrasonic sensor Trig
+D4 -> ultrasonic sensor echo
+D5 -> Rain sensor
+D6 -> Float sensor
+D7  -> siren activation
+D8 -> overflow activation 
+
+Requirements by scenarios
+Running by external server's scheduler
+- Receive the command watering by tcp request (wifi clinet); if run successfully return the code 200 without neither body nor header.
+- If ultrasonic return value more than 10, stop watering for 10 seconds and start pumping.
+- Start watering again.
+- Stop whever server send stop request.
+
+Fallback:
+- Stop pumping if overflow trigger (accept new request after 30 secondss)
+- Stop waterning if float sensor trigger
+=> Stop even external server send tcp request.
+- If it running for more than 30 minutes -> forcely stop.
+
+Tracking:
+- The topic bootstrap server and topic have been listed in ino file, 
+- The format following this patterns: "true-false..." where true is stated the replay 1 is on and so on, send to mqtt server every 1s
+
+Seperate each action by function (e.g. start\stop pumping)
